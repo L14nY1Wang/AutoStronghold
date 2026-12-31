@@ -1,0 +1,27 @@
+# AutoStronghold 默认配置
+season:
+  activity_id: act3autochess
+  version: V3_1_1
+  data_dir: data/processed
+
+runtime:
+  # 6750 GRE Ubuntu 运行配置
+  resolution: [1280, 720]
+  adb_address: "127.0.0.1:5555"
+  controller_backend: maaframework  # 复用 MaaXYZ/MaaFramework
+  ocr_backend: rapidocr
+  device: cpu                       # 感知/策略网络轻量部署，可选 rocm/onnx
+
+heuristic:
+  # Phase 1 启发式冷启动配置
+  exploration_eps: 0.12
+  target_core_bonds: 1
+  max_refresh_per_round: 6
+
+training:
+  # PRO 6000 离线训练配置
+  combat_ensemble_size: 5
+  uncertainty_penalty_lambda: 0.5
+  d_model: 256
+  num_layers: 4
+  num_heads: 8

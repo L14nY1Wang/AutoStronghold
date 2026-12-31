@@ -1,0 +1,50 @@
+[project]
+name = "autostronghold"
+version = "0.1.0"
+description = "High-winrate AI policy & Sim2Real RL framework for Arknights: Stronghold Protocol"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# 6750 GRE Ubuntu 运行端（复用 MaaFramework + RapidOCR + ONNX Runtime）
+runtime = [
+    "maafw>=2.0",
+    "rapidocr-onnxruntime>=1.3",
+    "onnxruntime>=1.18",
+    "opencv-python-headless>=4.10",
+    "pillow>=10.0",
+]
+# PRO 6000 训练端（复用 Gymnasium + PyTorch + sb3-contrib）
+train = [
+    "torch>=2.4",
+    "gymnasium>=1.0",
+    "sb3-contrib>=2.4",
+    "tensorboard>=2.17",
+]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+autostronghold-fetch = "autostronghold.tools.fetch_prts:main"
+autostronghold-fetch-icons = "autostronghold.tools.fetch_icons:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autostronghold"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
